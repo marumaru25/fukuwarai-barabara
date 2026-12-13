@@ -1,0 +1,17 @@
+name: Rename game file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename to index.html
+        run: |
+          git config user.name "marumaru25"
+          git config user.email "marumaru25@users.noreply.github.com"
+          git mv "バラバラ福笑い.html" index.html
+          git commit -m "Rename バラバラ福笑い.html to index.html"
+          git push
