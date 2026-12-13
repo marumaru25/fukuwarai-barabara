@@ -1,0 +1,20 @@
+name: Replace index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename uploaded file to index.html
+        run: |
+          git config user.name "marumaru25"
+          git config user.email "marumaru25@users.noreply.github.com"
+          git mv "バラバラ福笑い.html" index.html
+          git commit -m "Replace index.html with updated game"
+          git push
