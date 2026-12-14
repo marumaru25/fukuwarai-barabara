@@ -1,0 +1,28 @@
+name: Rename HTML to index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename html file to index.html
+        run: |
+          for f in *.html; do
+            if [ "$f" != "index.html" ]; then
+              git mv "$f" index.html
+            fi
+          done
+          ls -la
+      - name: Commit rename
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename html file to index.html" || echo "nothing to commit"
+          git push
